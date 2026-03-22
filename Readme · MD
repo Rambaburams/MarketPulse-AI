@@ -1,0 +1,188 @@
+# 📈 MarketPulse AI
+### AI-Powered Market Sentiment Summarizer for Capital Markets
+
+> Built for **AI Friday Season 2 Hackathon** at Tata Consultancy Services
+
+MarketPulse AI is an intelligent GenAI agent that processes aggregated textual data from financial news, social media, and equity reports to generate **sector-wise and ticker-specific sentiment summaries** — helping traders and analysts react faster to market changes.
+
+---
+
+## 🔍 Problem Statement
+
+Traders and analysts in capital markets face an overwhelming volume of daily news, reports, and social media content. This information overload:
+
+- Delays decision-making and can lead to missed opportunities
+- Increases risk exposure due to slow or inconsistent sentiment analysis
+- Makes manual analysis time-consuming and error-prone across diverse data sources
+
+There is a clear need for an automated system that rapidly synthesizes and summarizes market sentiment from diverse textual sources.
+
+---
+
+## 💡 What We Built
+
+MarketPulse AI is a GenAI-powered web application that ingests financial data and generates structured, actionable sentiment insights for capital markets professionals.
+
+### ✅ Core Capabilities
+
+- 📰 **Real-time Sentiment Analysis** — processes financial news headlines, article summaries, and social media (tweets) filtered by finance-related hashtags and stock tickers
+- 📊 **Sector-wise & Ticker-specific Summaries** — generates positive, neutral, and negative sentiment breakdowns per stock (INFY, TCS, WIPRO, and more)
+- 🧠 **RAG-powered Intelligence** — uses Retrieval-Augmented Generation to ground responses in a curated financial knowledge base
+- 📈 **Dashboard with Sentiment Scores** — visual interface displaying sentiment trends and scores per ticker
+- 💬 **Natural Language Q&A** — answer user queries about market sentiment in real time
+- 🗂️ **Equity Data Integration** — processes historical and current equity CSV data from Capital Float (CF-AN-equities)
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Backend | Python, FastAPI |
+| AI/LLM | Google GenAI (Gemini) |
+| RAG Pipeline | Custom RAG (`rag.py`) + Knowledge Base (`knowledge_base.json`) |
+| Data Context | `data_context.py` — loads & processes equity/tweet datasets |
+| Frontend | HTML, CSS, JavaScript (`index.html`) |
+| Data Sources | Yahoo Finance, Twitter/X sentiment CSVs, CF Equity Reports |
+| Environment | `.env` for API key management |
+
+---
+
+## 📁 Project Structure
+
+```
+market-sentiment-summarizer/
+│
+├── main.py                          # FastAPI app entry point
+├── rag.py                           # RAG pipeline for LLM grounding
+├── data_context.py                  # Data loading & preprocessing
+├── knowledge_base.json              # Curated financial knowledge base
+├── add_json.json                    # Supplementary data config
+├── requirements.txt                 # Python dependencies
+├── .env.example                     # API key configuration template
+│
+├── templates/
+│   └── index.html                   # Web UI for sentiment interaction
+│
+├── static/
+│   ├── css/
+│   └── js/
+│
+└── synthetic_data/
+    ├── CF-AN-equities-20-02-2026-to-20-03-2026.csv
+    ├── CF-AN-equities-20-Mar-2026.csv
+    ├── CF-AN-equities-INFY-20-Mar-2026.csv
+    ├── CF-AN-equities-TCS-20-03-2025-to-20-03-2026.csv
+    ├── CF-AN-equities-WIPRO-20-Mar-2026.csv
+    ├── stock_tweets.csv
+    ├── tweet_sentiment.csv
+    ├── scored_tweets_total.csv
+    ├── stock_yfinance_data.csv
+    └── stockerbot-export1.csv
+```
+
+---
+
+## 🚀 Installation Guide
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/your-username/market-sentiment-summarizer.git
+cd market-sentiment-summarizer
+```
+
+### 2. Create Virtual Environment
+```bash
+python -m venv venv
+```
+Activate environment:
+
+**Mac / Linux**
+```bash
+source venv/bin/activate
+```
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+```bash
+cp .env.example .env
+```
+Update `.env` with your API keys:
+```
+GENAI_API_KEY=your_google_genai_api_key_here
+```
+
+### 5. Run the Application
+```bash
+python main.py
+```
+Open in browser: [http://localhost:8000](http://localhost:8000)
+
+---
+
+## 📊 Output Format
+
+Every AI response is structured for quick consumption by analysts:
+
+```json
+{
+  "ticker": "TCS",
+  "sector": "IT",
+  "sentiment": "Positive",
+  "sentiment_score": 0.78,
+  "summary": "TCS shows strong bullish momentum driven by Q4 earnings beat and global deal wins.",
+  "positive_signals": ["Strong revenue growth", "New client acquisitions"],
+  "negative_signals": ["Slight margin pressure"],
+  "recommended_action": "Monitor for continued upside; watch FII activity",
+  "data_sources": ["Reuters headlines", "Twitter sentiment", "CF Equity Report"]
+}
+```
+
+---
+
+## 📂 Data Considerations
+
+- Financial news headlines and article summaries from public RSS feeds (Reuters, Bloomberg)
+- Social media posts filtered by finance-related hashtags and stock tickers
+- Historical sentiment labels from public datasets for validation
+- Sector/ticker metadata from open financial databases (Yahoo Finance)
+- Synthetic equity data generated using Capital Float format for testing
+
+> No sensitive or proprietary financial data is used in this project.
+
+---
+
+## 🔮 Future Enhancements
+
+- 🌐 Live RSS feed integration (Reuters, Bloomberg)
+- 🎙️ Voice query support for hands-free market briefings
+- 🔔 Real-time alerts for sudden sentiment shifts
+- 🌍 Multi-language sentiment analysis for global markets
+- 🔗 Integration with trading platforms and portfolio tools
+
+---
+
+## 👨‍💻 Team
+
+Built with ❤️ by Team **[Your Team Name]** at TCS AI Friday Season 2 Hackathon.
+
+| Member | Role |
+|--------|------|
+| [Your Name] | Lead Developer |
+| [Teammate 2] | Data Engineering |
+| [Teammate 3] | Frontend & UI |
+| [Teammate 4] | AI/ML Pipeline |
+
+---
+
+## 📄 License
+
+This project is intended for educational and hackathon demonstration purposes only.
